@@ -371,7 +371,7 @@
 
     try {
       // Call login API
-      const res = await fetch("http://localhost:5000/api/login", {
+      const res = await fetch("https://authentication-system-yff6.onrender.com/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -383,7 +383,7 @@
         localStorage.setItem("token", data.token);
 
         // Fetch user info
-        const userRes = await fetch(`http://localhost:5000/api/user-info?email=${email}`, {
+        const userRes = await fetch(`https://authentication-system-yff6.onrender.com/api/user-info?email=${email}`, {
           method: "GET",
           headers: {
             "Authorization": `Bearer ${data.token}`

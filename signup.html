@@ -407,7 +407,7 @@
     const sex = document.querySelector('input[name="sex"]:checked').value;
 
     try {
-      const response = await fetch("http://localhost:5000/api/signup", {
+      const response = await fetch("https://authentication-system-yff6.onrender.com/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, age, email, phone, password, sex }),
@@ -445,7 +445,7 @@
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/verify-otp", {
+      const res = await fetch("https://authentication-system-yff6.onrender.com/api/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, otp }),
