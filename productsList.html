@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 14 Pro - MobiTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #facc15;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7ff;
+            color: var(--dark);
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: var(--shadow);
+            padding: 0.8rem 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            color: white !important;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Product Hero */
+        .product-hero {
+            background: linear-gradient(135deg, #f8f9fa, #eef2ff);
+            padding: 60px 0;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+        }
+
+        .product-gallery {
+            position: relative;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .main-image {
+            height: 400px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumbnail:hover, .thumbnail.active {
+            border-color: var(--primary);
+        }
+
+        .thumbnail img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            height: 100%;
+        }
+
+        .product-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-subtitle {
+            color: #6c757d;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .product-rating i {
+            color: var(--warning);
+            margin-right: 3px;
+            font-size: 1.1rem;
+        }
+
+        .product-rating span {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-left: 10px;
+        }
+
+        .product-price {
+            margin-bottom: 25px;
+        }
+
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+
+        .discount-badge {
+            background: var(--success);
+            color: white;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 15px;
+        }
+
+        .color-options {
+            margin-bottom: 25px;
+        }
+
+        .color-options h5 {
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .colors {
+            display: flex;
+            gap: 12px;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option::after {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option.active::after {
+            border-color: var(--primary);
+        }
+
+        .color-1 { background: #1a1a1a; } /* Space Black */
+        .color-2 { background: #f5f5f7; } /* Silver */
+        .color-3 { background: #a50011; } /* Red */
+        .color-4 { background: #215e7c; } /* Deep Purple */
+
+        .storage-options {
+            margin-bottom: 25px;
+        }
+
+        .storage-options h5 {
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .storages {
+            display: flex;
+            gap: 12px;
+        }
+
+        .storage-option {
+            padding: 10px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .storage-option:hover, .storage-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .wishlist-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: var(--radius);
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .wishlist-btn:hover {
+            background: rgba(67, 97, 238, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Specifications */
+        .specs-section {
+            padding: 60px 0;
+        }
+
+        .specs-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+        }
+
+        .section-title .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .specs-table {
+            width: 100%;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .specs-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .specs-table td {
+            padding: 15px 10px;
+        }
+
+        .specs-table td:first-child {
+            font-weight: 600;
+            width: 40%;
+            color: #4a5568;
+        }
+
+        /* Reviews */
+        .reviews-section {
+            padding: 60px 0;
+            background: rgba(67, 97, 238, 0.03);
+        }
+
+        .review-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+        }
+
+        .reviewer img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .reviewer-info h5 {
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .review-date {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .review-rating i {
+            color: var(--warning);
+        }
+
+        .review-content p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .review-form {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .rating-input {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .rating-input span {
+            margin-right: 15px;
+            font-weight: 500;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+        }
+
+        .rating-stars i {
+            color: #cbd5e0;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .rating-stars i.active {
+            color: var(--warning);
+        }
+
+        /* Related Products */
+        .related-section {
+            padding: 60px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .product-image img {
+            max-height: 160px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-info-small {
+            padding: 20px;
+        }
+
+        .product-info-small h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-rating-small {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .product-rating-small i {
+            color: var(--warning);
+            margin-right: 2px;
+            font-size: 0.9rem;
+        }
+
+        .product-rating-small span {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+
+        .product-price-small {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-small {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .discount-small {
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            color: #6c757d;
+            margin-left: 5px;
+        }
+
+        .add-to-cart-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .add-to-cart-small:hover {
+            background: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2a2d3e, #1d1f2b);
+            color: white;
+            padding-top: 60px;
+        }
+
+        .footer-column {
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-column ul li a i {
+            margin-right: 8px;
+            width: 20px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-column ul li i {
+            margin-right: 10px;
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .main-image {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-hero {
+                padding: 40px 0;
+            }
+            
+            .product-title {
+                font-size: 1.8rem;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .product-title {
+                font-size: 1.6rem;
+            }
+            
+            .current-price {
+                font-size: 1.7rem;
+            }
+            
+            .original-price {
+                font-size: 1.2rem;
+            }
+            
+            .main-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-mobile-alt"></i>
+                <span>MobiTech</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon text-white"><i class="fas fa-bars"></i></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="product.html"><i class="fas fa-mobile-alt"></i> Phones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-tablet-alt"></i> Tablets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-headphones"></i> Accessories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-shopping-cart"></i> Cart</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Hero -->
+    <section class="product-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="product-gallery">
+                        <div class="main-image">
+                            <img id="mainImage" src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-model-unselect-gallery-2-202209?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560" alt="iPhone 14 Pro">
+                        </div>
+                        <div class="thumbnails">
+                            <div class="thumbnail active" data-image="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-model-unselect-gallery-2-202209?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560">
+                                <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-model-unselect-gallery-2-202209?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560" alt="Front View">
+                            </div>
+                            <div class="thumbnail" data-image="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560">
+                                <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560" alt="Back View">
+                            </div>
+                            <div class="thumbnail" data-image="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-silver?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560">
+                                <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-silver?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560" alt="Side View">
+                            </div>
+                            <div class="thumbnail" data-image="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-spaceblack?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560">
+                                <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-spaceblack?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1660753617560" alt="Top View">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <h1 class="product-title">Apple iPhone 14 Pro</h1>
+                        <p class="product-subtitle">The ultimate iPhone experience with groundbreaking innovations</p>
+                        
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.7/5.0 (128 Reviews)</span>
+                        </div>
+                        
+                        <div class="product-price">
+                            <span class="current-price">$999</span>
+                            <span class="original-price">$1099</span>
+                            <span class="discount-badge">Save $100</span>
+                        </div>
+                        
+                        <p class="mb-4">Experience the revolutionary Dynamic Island and Always-On display. The iPhone 14 Pro features a powerful 48MP camera, A16 Bionic chip, and all-day battery life.</p>
+                        
+                        <div class="color-options">
+                            <h5>Color: <span id="selectedColor">Space Black</span></h5>
+                            <div class="colors">
+                                <div class="color-option color-1 active" data-color="Space Black"></div>
+                                <div class="color-option color-2" data-color="Silver"></div>
+                                <div class="color-option color-3" data-color="Deep Purple"></div>
+                                <div class="color-option color-4" data-color="Gold"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="storage-options">
+                            <h5>Storage:</h5>
+                            <div class="storages">
+                                <div class="storage-option" data-storage="128">128GB</div>
+                                <div class="storage-option active" data-storage="256">256GB</div>
+                                <div class="storage-option" data-storage="512">512GB</div>
+                                <div class="storage-option" data-storage="1024">1TB</div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="add-to-cart">
+                                <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                            </button>
+                            <button class="wishlist-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="specs-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technical Specifications</h2>
+                <div class="divider"></div>
+                <p>Everything you need to know about the iPhone 14 Pro</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="specs-card">
+                        <h3 class="mb-4">Display</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td>Display Type</td>
+                                <td>Super Retina XDR display with ProMotion</td>
+                            </tr>
+                            <tr>
+                                <td>Size</td>
+                                <td>6.1 inches (diagonal)</td>
+                            </tr>
+                            <tr>
+                                <td>Resolution</td>
+                                <td>2556x1179 pixels at 460 ppi</td>
+                            </tr>
+                            <tr>
+                                <td>Brightness</td>
+                                <td>Up to 2000 nits peak brightness</td>
+                            </tr>
+                            <tr>
+                                <td>Features</td>
+                                <td>Always-On display, Dynamic Island</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="specs-card">
+                        <h3 class="mb-4">Camera</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td>Main Camera</td>
+                                <td>48MP Wide camera</td>
+                            </tr>
+                            <tr>
+                                <td>Ultra Wide</td>
+                                <td>12MP Ultra Wide camera</td>
+                            </tr>
+                            <tr>
+                                <td>Telephoto</td>
+                                <td>12MP Telephoto camera</td>
+                            </tr>
+                            <tr>
+                                <td>Features</td>
+                                <td>Photonic Engine, ProRAW, Cinematic mode</td>
+                            </tr>
+                            <tr>
+                                <td>Front Camera</td>
+                                <td>12MP TrueDepth camera</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="specs-card">
+                        <h3 class="mb-4">Performance</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td>Chip</td>
+                                <td>A16 Bionic chip</td>
+                            </tr>
+                            <tr>
+                                <td>CPU</td>
+                                <td>6-core CPU (2 performance + 4 efficiency)</td>
+                            </tr>
+                            <tr>
+                                <td>GPU</td>
+                                <td>5-core GPU</td>
+                            </tr>
+                            <tr>
+                                <td>Neural Engine</td>
+                                <td>16-core Neural Engine</td>
+                            </tr>
+                            <tr>
+                                <td>Storage Options</td>
+                                <td>128GB, 256GB, 512GB, 1TB</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="specs-card">
+                        <h3 class="mb-4">Battery & Power</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td>Battery Type</td>
+                                <td>Lithium-ion battery</td>
+                            </tr>
+                            <tr>
+                                <td>Battery Life</td>
+                                <td>Up to 23 hours video playback</td>
+                            </tr>
+                            <tr>
+                                <td>Charging</td>
+                                <td>MagSafe wireless charging up to 15W</td>
+                            </tr>
+                            <tr>
+                                <td>Fast Charging</td>
+                                <td>Up to 50% charge in 30 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>Connector</td>
+                                <td>Lightning connector</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Customer Reviews</h2>
+                <div class="divider"></div>
+                <p>What our customers say about this product</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Smith">
+                                <div class="reviewer-info">
+                                    <h5>John Smith</h5>
+                                    <div class="review-date">October 15, 2023</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <p>The iPhone 14 Pro is a game-changer! The Dynamic Island is incredibly useful and the camera quality is mind-blowing. The battery life has exceeded my expectations - I easily get through a full day of heavy use.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily Johnson">
+                                <div class="reviewer-info">
+                                    <h5>Emily Johnson</h5>
+                                    <div class="review-date">October 10, 2023</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <p>Upgraded from the iPhone 12 and the difference is night and day. The 120Hz display makes everything so smooth, and the new camera system takes stunning photos even in low light. The only downside is the weight - it's a bit heavier than my previous phone.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer">
+                                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Robert Davis">
+                                <div class="reviewer-info">
+                                    <h5>Robert Davis</h5>
+                                    <div class="review-date">October 5, 2023</div>
+                                </div>
+                            </div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-content">
+                            <p>Great phone overall. The performance is blazing fast and the build quality is excellent. I wish the charging was USB-C instead of Lightning, but that's my only complaint. The Always-On display is surprisingly useful.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="review-form">
+                        <h3 class="mb-4">Add Your Review</h3>
+                        <div class="rating-input">
+                            <span>Your Rating:</span>
+                            <div class="rating-stars">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Review Title</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Your Review</label>
+                            <textarea class="form-control" rows="4"></textarea>
+                        </div>
+                        <button class="btn btn-primary w-100">Submit Review</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Related Products</h2>
+                <div class="divider"></div>
+                <p>You might also be interested in these</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x300?text=S23+Ultra" alt="Samsung Galaxy S23">
+                        </div>
+                        <div class="product-info-small">
+                            <h3>Samsung Galaxy S23 Ultra</h3>
+                            <div class="product-rating-small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>(97)</span>
+                            </div>
+                            <div class="product-price-small">
+                                <div>
+                                    <span class="price-small">$1199</span>
+                                    <span class="discount-small">$1299</span>
+                                </div>
+                                <button class="add-to-cart-small">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x300?text=Pixel+7" alt="Google Pixel">
+                        </div>
+                        <div class="product-info-small">
+                            <h3>Google Pixel 7 Pro</h3>
+                            <div class="product-rating-small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(142)</span>
+                            </div>
+                            <div class="product-price-small">
+                                <div>
+                                    <span class="price-small">$899</span>
+                                </div>
+                                <button class="add-to-cart-small">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x300?text=AirPods+Pro" alt="AirPods Pro">
+                        </div>
+                        <div class="product-info-small">
+                            <h3>Apple AirPods Pro (2nd Gen)</h3>
+                            <div class="product-rating-small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(421)</span>
+                            </div>
+                            <div class="product-price-small">
+                                <div>
+                                    <span class="price-small">$249</span>
+                                </div>
+                                <button class="add-to-cart-small">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/200x300?text=Galaxy+Watch" alt="Galaxy Watch">
+                        </div>
+                        <div class="product-info-small">
+                            <h3>Samsung Galaxy Watch 5 Pro</h3>
+                            <div class="product-rating-small">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>(198)</span>
+                            </div>
+                            <div class="product-price-small">
+                                <div>
+                                    <span class="price-small">$449</span>
+                                    <span class="discount-small">$499</span>
+                                </div>
+                                <button class="add-to-cart-small">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-column">
+                        <h3>MobiTech</h3>
+                        <p>Your one-stop destination for premium mobile devices and accessories at competitive prices.</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="product.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Deals & Offers</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-column">
+                        <h3>Customer Service</h3>
+                        <ul>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Policy</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Exchanges</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Warranty</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <div class="footer-column">
+                        <h3>Contact Info</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, San Francisco</li>
+                            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                            <li><i class="fas fa-envelope"></i> support@mobitech.com</li>
+                            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MobiTech. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Image gallery functionality
+        document.querySelectorAll('.thumbnail').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                // Remove active class from all thumbnails
+                document.querySelectorAll('.thumbnail').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked thumbnail
+                this.classList.add('active');
+                
+                // Change main image
+                const newImage = this.getAttribute('data-image');
+                document.getElementById('mainImage').src = newImage;
+            });
+        });
+        
+        // Color selection functionality
+        document.querySelectorAll('.color-option').forEach(color => {
+            color.addEventListener('click', function() {
+                // Remove active class from all colors
+                document.querySelectorAll('.color-option').forEach(c => {
+                    c.classList.remove('active');
+                });
+                
+                // Add active class to clicked color
+                this.classList.add('active');
+                
+                // Update selected color text
+                const colorName = this.getAttribute('data-color');
+                document.getElementById('selectedColor').textContent = colorName;
+            });
+        });
+        
+        // Storage selection functionality
+        document.querySelectorAll('.storage-option').forEach(storage => {
+            storage.addEventListener('click', function() {
+                // Remove active class from all storages
+                document.querySelectorAll('.storage-option').forEach(s => {
+                    s.classList.remove('active');
+                });
+                
+                // Add active class to clicked storage
+                this.classList.add('active');
+            });
+        });
+        
+        // Rating stars functionality
+        const stars = document.querySelectorAll('.rating-stars i');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                
+                // Update stars
+                stars.forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.remove('far');
+                        s.classList.add('fas');
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('fas');
+                        s.classList.add('far');
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Add to cart animation
+        document.querySelector('.add-to-cart').addEventListener('click', function() {
+            const btn = this;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Adding...';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check me-2"></i> Added to Cart';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-shopping-cart me-2"></i> Add to Cart';
+                }, 2000);
+            }, 1000);
+        });
+        
+        // Wishlist button animation
+        document.querySelector('.wishlist-btn').addEventListener('click', function() {
+            const btn = this;
+            btn.innerHTML = '<i class="fas fa-heart"></i>';
+            btn.style.backgroundColor = 'rgba(248, 113, 113, 0.2)';
+            btn.style.color = '#f87171';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-heart"></i>';
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                }, 1000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>

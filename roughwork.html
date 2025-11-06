@@ -1,0 +1,542 @@
+<!--  Signup.html------------------------------------------------------------------------------------------->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Lovely Mobiles</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #facc15;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7ff, #eef2ff);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+            padding-top: 80px;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand i {
+            color: var(--accent);
+        }
+
+        .register-section {
+            padding: 2rem 0;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .register-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            border: none;
+        }
+
+        .register-title {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            padding-left: 45px;
+            height: 50px;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+        }
+
+        .radio-group {
+            margin: 1.5rem 0;
+        }
+
+        .radio-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            position: relative;
+        }
+
+        .radio-item input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-item label {
+            display: inline-block;
+            padding: 10px 20px 10px 35px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .radio-item label:before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e0;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .radio-item input[type="radio"]:checked + label {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .radio-item input[type="radio"]:checked + label:before {
+            border-color: var(--primary);
+            background: var(--primary);
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: var(--radius);
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            width: 100%;
+            height: 50px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            margin-top: 1rem;
+            border-radius: var(--radius);
+            padding: 10px 20px;
+            font-weight: 600;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        #otpSection {
+            background: rgba(76, 201, 240, 0.1);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            display: none;
+        }
+
+        .otp-input {
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;
+            width: 100%;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            transition: var(--transition);
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature h5 {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Loader styles */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(67, 97, 238, 0.2);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader h4 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .loader p {
+            color: #718096;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .register-card {
+                margin: 0 1rem;
+            }
+            
+            .radio-options {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .radio-item label {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-mobile-alt me-2"></i>
+                Lovely Mobiles
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation items would go here -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h4>Processing your request</h4>
+            <p>Please wait while we create your account...</p>
+            <div class="progress" style="height: 6px; border-radius: 3px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                     role="progressbar" 
+                     style="width: 100%; background-color: var(--primary);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Section -->
+    <section class="register-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="register-card">
+                        <div class="card-header">
+                            <h2 class="register-title">Create Account</h2>
+                            <p class="register-subtitle">Join our community for exclusive benefits</p>
+                        </div>
+                        <div class="card-body">
+                            <form id="signup-form">
+                                <div class="form-group">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="name" class="form-control" placeholder="Name" required />
+                                </div>
+                                
+                                <div class="form-group">
+                                    <i class="fas fa-birthday-cake"></i>
+                                    <input type="number" id="age" class="form-control" placeholder="Age" required />
+                                </div>
+                                
+                                <div class="form-group">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="email" class="form-control" placeholder="Email" required />
+                                </div>
+                                
+                                <div class="form-group">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" id="phone" class="form-control" placeholder="Phone" required />
+                                </div>
+                                
+                                <div class="form-group">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="password" class="form-control" placeholder="Password" required />
+                                </div>
+                                
+                                <div class="radio-group">
+                                    <label>Sex:</label>
+                                    <div class="radio-options">
+                                        <div class="radio-item">
+                                            <input type="radio" name="sex" id="male" value="Male" required />
+                                            <label for="male">Male</label>
+                                        </div>
+                                        <div class="radio-item">
+                                            <input type="radio" name="sex" id="female" value="Female" required />
+                                            <label for="female">Female</label>
+                                        </div>
+                                        <div class="radio-item">
+                                            <input type="radio" name="sex" id="other" value="Other" required />
+                                            <label for="other">Other</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-user-plus me-2"></i> Create Account
+                                </button>
+                            </form>
+                            
+                            <div id="otpSection">
+                                <p class="text-center mb-3">We've sent a verification code to your email</p>
+                                <input id="otp" type="text" class="form-control otp-input" placeholder="Enter OTP" required>
+                                <button id="verify-btn" class="btn btn-primary">
+                                    <i class="fas fa-check-circle me-2"></i> Verify Account
+                                </button>
+                            </div>
+                            
+                            <button class="btn btn-outline" onclick="window.location.href='login.html'">
+                                <i class="fas fa-sign-in-alt me-2"></i> Already have an account? Login
+                            </button>
+                            
+                            <div class="feature-grid mt-4">
+                                <div class="feature">
+                                    <i class="fas fa-truck"></i>
+                                    <h5>Free Shipping</h5>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <h5>Secure Payments</h5>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-gift"></i>
+                                    <h5>Exclusive Offers</h5>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-headset"></i>
+                                    <h5>24/7 Support</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show loader function
+        function showLoader(message = "Processing your request") {
+            const loader = document.getElementById('loader');
+            loader.querySelector('h4').textContent = message;
+            loader.style.display = 'flex';
+        }
+
+        // Hide loader function
+        function hideLoader() {
+            document.getElementById('loader').style.display = 'none';
+        }
+
+        // Simulate form submission and OTP display
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loader with custom message
+            showLoader("Creating your account");
+            
+            // Simulate API call/processing time
+            setTimeout(() => {
+                // Hide loader
+                hideLoader();
+                
+                // Show OTP section
+                document.getElementById('otpSection').style.display = 'block';
+                
+                // Scroll to OTP section
+                document.getElementById('otpSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 2000);
+        });
+        
+        // Simulate OTP verification
+        document.getElementById('verify-btn').addEventListener('click', function() {
+            const otp = document.getElementById('otp').value;
+            
+            if(otp.length === 6) {
+                // Show loader with verification message
+                showLoader("Verifying your account");
+                
+                // Simulate verification process
+                setTimeout(() => {
+                    // Hide loader
+                    hideLoader();
+                    
+                    // Show success message
+                    alert('Account created successfully! Redirecting to login...');
+                    
+                    // Redirect to login page after a delay
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1000);
+                }, 2000);
+            } else {
+                alert('Please enter a valid 6-digit OTP');
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+<!--  Signup.html------------------------------------------------------------------------------------------->
+
+
+
+<!--  Product.html ------------------------------------------------------------------------------------------->
+
+
+
+
+
+
+
+
+<!--  Product.html -------------------------------------------------------------------------------------------------------->
